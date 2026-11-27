@@ -1,0 +1,542 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		17917786A3A6B4F379AC1E33 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CF7153A59C1435FF3854B90 /* main.swift */; };
+		43E778A81C9ED3C7A11C4B7D /* FrameSources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DF19A95CC72D5DD75AA2692 /* FrameSources.swift */; };
+		474AC27825858B30D3483E2D /* FeedModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36688611A31C168553C094F6 /* FeedModel.swift */; };
+		50CB563FC52DC6DE7F5C2C09 /* vf_feed.c in Sources */ = {isa = PBXBuildFile; fileRef = E05424E7E4247A2F0B17B038 /* vf_feed.c */; };
+		65ABCB5643E52986153C2FD4 /* FeedPublisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3214812ECB3FE48F757D90D /* FeedPublisher.swift */; };
+		66B8E1F85B1FD15167091B40 /* FrameSources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DF19A95CC72D5DD75AA2692 /* FrameSources.swift */; };
+		6D96AB53106EB74A42EC1DE9 /* OutputSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D3D8A733C30E107DB514BF7 /* OutputSettings.swift */; };
+		7E231DA3B86B3FD8F0E80291 /* FeedPublisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3214812ECB3FE48F757D90D /* FeedPublisher.swift */; };
+		8B2AF39E191B1718F059A17B /* vf_feed.c in Sources */ = {isa = PBXBuildFile; fileRef = E05424E7E4247A2F0B17B038 /* vf_feed.c */; };
+		92588441E7327E2F60779115 /* ViewfinderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA9F36C71A5EF37AF5A88DE5 /* ViewfinderApp.swift */; };
+		9F18702C735050447EB30BA4 /* FeedPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB7B95527C00E7859005A3A5 /* FeedPipeline.swift */; };
+		9F8EA0E61F6392EFAAC2B7AE /* SimulatorInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = F997E9D27C7A548806C56679 /* SimulatorInstaller.swift */; };
+		BBF3E64B1383395BA8096A45 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EF32A800857D99794F2DDBB6 /* Assets.xcassets */; };
+		C2660B4393A2F1E997105DDA /* OutputSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D3D8A733C30E107DB514BF7 /* OutputSettings.swift */; };
+		DFF78FE3352B0321355FC4A9 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 770460D334621E2CB7CC1C61 /* ContentView.swift */; };
+		E2395E1846AE0DDF05429017 /* SimulatorInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = F997E9D27C7A548806C56679 /* SimulatorInstaller.swift */; };
+		E6960756AA4F2D84AD23311D /* FeedPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB7B95527C00E7859005A3A5 /* FeedPipeline.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0BC03E68876021B8B7ECAD2A /* vf_feed.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = vf_feed.h; sourceTree = "<group>"; };
+		1847BF7FED18E79514C018A8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		1BD6754C736C691747F956B6 /* VFRender.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VFRender.m; sourceTree = "<group>"; };
+		2DDD3BB31E2E8BCE243F9B4E /* VFHooks.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VFHooks.m; sourceTree = "<group>"; };
+		3013B46771C941448D298BAA /* Viewfinder.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Viewfinder.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		34A51A06B737FF1F1384D839 /* Viewfinder.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Viewfinder.entitlements; sourceTree = "<group>"; };
+		36688611A31C168553C094F6 /* FeedModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedModel.swift; sourceTree = "<group>"; };
+		3CF7153A59C1435FF3854B90 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		3D3D8A733C30E107DB514BF7 /* OutputSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutputSettings.swift; sourceTree = "<group>"; };
+		3DF19A95CC72D5DD75AA2692 /* FrameSources.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameSources.swift; sourceTree = "<group>"; };
+		5EBE68225559898D2D011689 /* VFFakes.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VFFakes.m; sourceTree = "<group>"; };
+		770460D334621E2CB7CC1C61 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		790FA4E0FF670E0A79C04FE4 /* VFStubs.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VFStubs.m; sourceTree = "<group>"; };
+		9E882C938FABD8531B3B0E44 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A0B753CB910A16630887E8C5 /* VFInternal.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VFInternal.h; sourceTree = "<group>"; };
+		AA9F36C71A5EF37AF5A88DE5 /* ViewfinderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewfinderApp.swift; sourceTree = "<group>"; };
+		B3214812ECB3FE48F757D90D /* FeedPublisher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedPublisher.swift; sourceTree = "<group>"; };
+		B8B6474C2BE19A337C3BA803 /* viewfinder-cli */ = {isa = PBXFileReference; includeInIndex = 0; path = "viewfinder-cli"; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB7B95527C00E7859005A3A5 /* FeedPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedPipeline.swift; sourceTree = "<group>"; };
+		CD00CA801DD8FD3DC28934FD /* VFEngine.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VFEngine.m; sourceTree = "<group>"; };
+		E05424E7E4247A2F0B17B038 /* vf_feed.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = vf_feed.c; sourceTree = "<group>"; };
+		EF32A800857D99794F2DDBB6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F997E9D27C7A548806C56679 /* SimulatorInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulatorInstaller.swift; sourceTree = "<group>"; };
+		FD541D8F9A7E0BE5A0DB981E /* VFFeedClient.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VFFeedClient.m; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0626370BC804F91BD64372BD /* CLI */ = {
+			isa = PBXGroup;
+			children = (
+				9E882C938FABD8531B3B0E44 /* Info.plist */,
+				3CF7153A59C1435FF3854B90 /* main.swift */,
+			);
+			path = CLI;
+			sourceTree = "<group>";
+		};
+		156EF26BAAF8D0B46E5A4F3C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B8B6474C2BE19A337C3BA803 /* viewfinder-cli */,
+				3013B46771C941448D298BAA /* Viewfinder.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3AF930DDA2AFEB7390B676A2 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				E05424E7E4247A2F0B17B038 /* vf_feed.c */,
+				0BC03E68876021B8B7ECAD2A /* vf_feed.h */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		4C60915D5C7FB38C9C843DC6 = {
+			isa = PBXGroup;
+			children = (
+				DDA6F3AD7E06887A64A7BDA4 /* Host */,
+				3AF930DDA2AFEB7390B676A2 /* Shared */,
+				C91FFD3413559F19CB4CF0AC /* SimCamera */,
+				156EF26BAAF8D0B46E5A4F3C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		54CEA01C5B0D95EBC81012BB /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				BB7B95527C00E7859005A3A5 /* FeedPipeline.swift */,
+				B3214812ECB3FE48F757D90D /* FeedPublisher.swift */,
+				3DF19A95CC72D5DD75AA2692 /* FrameSources.swift */,
+				3D3D8A733C30E107DB514BF7 /* OutputSettings.swift */,
+				F997E9D27C7A548806C56679 /* SimulatorInstaller.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		C91FFD3413559F19CB4CF0AC /* SimCamera */ = {
+			isa = PBXGroup;
+			children = (
+				CD00CA801DD8FD3DC28934FD /* VFEngine.m */,
+				5EBE68225559898D2D011689 /* VFFakes.m */,
+				FD541D8F9A7E0BE5A0DB981E /* VFFeedClient.m */,
+				2DDD3BB31E2E8BCE243F9B4E /* VFHooks.m */,
+				A0B753CB910A16630887E8C5 /* VFInternal.h */,
+				1BD6754C736C691747F956B6 /* VFRender.m */,
+				790FA4E0FF670E0A79C04FE4 /* VFStubs.m */,
+			);
+			path = SimCamera;
+			sourceTree = "<group>";
+		};
+		DDA6F3AD7E06887A64A7BDA4 /* Host */ = {
+			isa = PBXGroup;
+			children = (
+				FD144FC1F4534C0CF91AEF1A /* App */,
+				0626370BC804F91BD64372BD /* CLI */,
+				54CEA01C5B0D95EBC81012BB /* Core */,
+			);
+			path = Host;
+			sourceTree = "<group>";
+		};
+		FD144FC1F4534C0CF91AEF1A /* App */ = {
+			isa = PBXGroup;
+			children = (
+				EF32A800857D99794F2DDBB6 /* Assets.xcassets */,
+				770460D334621E2CB7CC1C61 /* ContentView.swift */,
+				36688611A31C168553C094F6 /* FeedModel.swift */,
+				1847BF7FED18E79514C018A8 /* Info.plist */,
+				34A51A06B737FF1F1384D839 /* Viewfinder.entitlements */,
+				AA9F36C71A5EF37AF5A88DE5 /* ViewfinderApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2BB67F5C82C7C6EA7183B28C /* viewfinder-cli */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6551E509B2844CD1776093C1 /* Build configuration list for PBXNativeTarget "viewfinder-cli" */;
+			buildPhases = (
+				789C131DAC3DF9EEA2B58AF2 /* Sources */,
+				0A940FCA2EA324F4586F8E54 /* Build simulator camera library */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "viewfinder-cli";
+			packageProductDependencies = (
+			);
+			productName = "viewfinder-cli";
+			productReference = B8B6474C2BE19A337C3BA803 /* viewfinder-cli */;
+			productType = "com.apple.product-type.tool";
+		};
+		36685A6A93BE1F85420D603E /* Viewfinder */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FA9175E872AD69032CEDA28B /* Build configuration list for PBXNativeTarget "Viewfinder" */;
+			buildPhases = (
+				B04CB5018B8AB07BFD9BF993 /* Sources */,
+				51F12482ADB5768F48363387 /* Build simulator camera library */,
+				75549812582BDA1BB9CEB2E3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Viewfinder;
+			packageProductDependencies = (
+			);
+			productName = Viewfinder;
+			productReference = 3013B46771C941448D298BAA /* Viewfinder.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		81E9354950AAF42DDFC98E67 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					2BB67F5C82C7C6EA7183B28C = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					36685A6A93BE1F85420D603E = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = B47C69C59B978C85087602F2 /* Build configuration list for PBXProject "Viewfinder" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 4C60915D5C7FB38C9C843DC6;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 156EF26BAAF8D0B46E5A4F3C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				36685A6A93BE1F85420D603E /* Viewfinder */,
+				2BB67F5C82C7C6EA7183B28C /* viewfinder-cli */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		75549812582BDA1BB9CEB2E3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BBF3E64B1383395BA8096A45 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		0A940FCA2EA324F4586F8E54 /* Build simulator camera library */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build simulator camera library";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/scripts/build-simcamera.sh\" \"$TARGET_BUILD_DIR\"\n";
+		};
+		51F12482ADB5768F48363387 /* Build simulator camera library */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build simulator camera library";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/scripts/build-simcamera.sh\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		789C131DAC3DF9EEA2B58AF2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E6960756AA4F2D84AD23311D /* FeedPipeline.swift in Sources */,
+				7E231DA3B86B3FD8F0E80291 /* FeedPublisher.swift in Sources */,
+				43E778A81C9ED3C7A11C4B7D /* FrameSources.swift in Sources */,
+				C2660B4393A2F1E997105DDA /* OutputSettings.swift in Sources */,
+				E2395E1846AE0DDF05429017 /* SimulatorInstaller.swift in Sources */,
+				17917786A3A6B4F379AC1E33 /* main.swift in Sources */,
+				50CB563FC52DC6DE7F5C2C09 /* vf_feed.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B04CB5018B8AB07BFD9BF993 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DFF78FE3352B0321355FC4A9 /* ContentView.swift in Sources */,
+				474AC27825858B30D3483E2D /* FeedModel.swift in Sources */,
+				9F18702C735050447EB30BA4 /* FeedPipeline.swift in Sources */,
+				65ABCB5643E52986153C2FD4 /* FeedPublisher.swift in Sources */,
+				66B8E1F85B1FD15167091B40 /* FrameSources.swift in Sources */,
+				6D96AB53106EB74A42EC1DE9 /* OutputSettings.swift in Sources */,
+				9F8EA0E61F6392EFAAC2B7AE /* SimulatorInstaller.swift in Sources */,
+				92588441E7327E2F60779115 /* ViewfinderApp.swift in Sources */,
+				8B2AF39E191B1718F059A17B /* vf_feed.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		4243685F15B755C3B77C1634 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Host/App/Viewfinder.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Host/App/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Viewfinder sends your Mac's camera to apps in the iOS Simulator.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = tech.brunchdev.viewfinder;
+				PRODUCT_NAME = Viewfinder;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		471CB802C2EAF6988BB96AE2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "Apple Development: Andreas Erik Gejl Madsen (35XHE7DW85)";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Shared";
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OBJC_BRIDGING_HEADER = "Host/Viewfinder-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5F6475E90BFFCB10FC13B505 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Host/App/Viewfinder.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Host/App/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Viewfinder sends your Mac's camera to apps in the iOS Simulator.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = tech.brunchdev.viewfinder;
+				PRODUCT_NAME = Viewfinder;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		6CA29D41D7CFDB6C7F5E7F11 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "Apple Development: Andreas Erik Gejl Madsen (35XHE7DW85)";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/Shared";
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OBJC_BRIDGING_HEADER = "Host/Viewfinder-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		ED7A206B631583E1A92EB8AE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				INFOPLIST_FILE = Host/CLI/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = tech.brunchdev.viewfinder.cli;
+				PRODUCT_NAME = viewfinder;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		FB37832116023D2658CC3263 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				INFOPLIST_FILE = Host/CLI/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = tech.brunchdev.viewfinder.cli;
+				PRODUCT_NAME = viewfinder;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6551E509B2844CD1776093C1 /* Build configuration list for PBXNativeTarget "viewfinder-cli" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FB37832116023D2658CC3263 /* Debug */,
+				ED7A206B631583E1A92EB8AE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B47C69C59B978C85087602F2 /* Build configuration list for PBXProject "Viewfinder" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6CA29D41D7CFDB6C7F5E7F11 /* Debug */,
+				471CB802C2EAF6988BB96AE2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FA9175E872AD69032CEDA28B /* Build configuration list for PBXNativeTarget "Viewfinder" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5F6475E90BFFCB10FC13B505 /* Debug */,
+				4243685F15B755C3B77C1634 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 81E9354950AAF42DDFC98E67 /* Project object */;
+}

@@ -1,0 +1,79 @@
+name: Viewfinder
+options:
+  bundleIdPrefix: tech.brunchdev
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
+    # A real identity keeps the camera permission across rebuilds (ad-hoc signatures change every build).
+    CODE_SIGN_IDENTITY: "Apple Development: Andreas Erik Gejl Madsen (35XHE7DW85)"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: NO
+    SWIFT_OBJC_BRIDGING_HEADER: Host/Viewfinder-Bridging-Header.h
+    HEADER_SEARCH_PATHS: $(SRCROOT)/Shared
+    DEAD_CODE_STRIPPING: YES
+targets:
+  Viewfinder:
+    type: application
+    platform: macOS
+    sources:
+      - Host/Core
+      - Host/App
+      - Shared
+      - path: SimCamera
+        buildPhase: none
+    info:
+      path: Host/App/Info.plist
+      properties:
+        CFBundleDisplayName: Viewfinder
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        LSApplicationCategoryType: public.app-category.developer-tools
+        LSUIElement: true
+        NSCameraUsageDescription: Viewfinder sends your Mac's camera to apps in the iOS Simulator.
+        NSHumanReadableCopyright: Brunch Development
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: tech.brunchdev.viewfinder
+        PRODUCT_NAME: Viewfinder
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_NSCameraUsageDescription: Viewfinder sends your Mac's camera to apps in the iOS Simulator.
+    entitlements:
+      path: Host/App/Viewfinder.entitlements
+      properties:
+        com.apple.security.device.camera: true
+    postCompileScripts:
+      - name: Build simulator camera library
+        script: |
+          "$SRCROOT/scripts/build-simcamera.sh" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH"
+        basedOnDependencyAnalysis: false
+  viewfinder-cli:
+    type: tool
+    platform: macOS
+    sources:
+      - Host/Core
+      - Host/CLI
+      - Shared
+    settings:
+      base:
+        PRODUCT_NAME: viewfinder
+        PRODUCT_BUNDLE_IDENTIFIER: tech.brunchdev.viewfinder.cli
+        CREATE_INFOPLIST_SECTION_IN_BINARY: YES
+        INFOPLIST_FILE: Host/CLI/Info.plist
+    postCompileScripts:
+      - name: Build simulator camera library
+        script: |
+          "$SRCROOT/scripts/build-simcamera.sh" "$TARGET_BUILD_DIR"
+        basedOnDependencyAnalysis: false
+schemes:
+  Viewfinder:
+    build:
+      targets:
+        Viewfinder: all
+        viewfinder-cli: all
+    run:
+      config: Debug
