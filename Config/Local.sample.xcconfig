@@ -1,0 +1,5 @@
+// Copy this file to Config/Local.xcconfig and fill in your own identity.
+// List the identities on your Mac with:  security find-identity -v -p codesigning
+
+CODE_SIGN_IDENTITY = Apple Development: Your Name (ABCDE12345)
+DEVELOPMENT_TEAM = ABCDE12345

@@ -28,5 +28,12 @@ for ARCH in arm64 x86_64; do
 done
 
 lipo -create "${SLICES[@]}" -output "$OUT/ViewfinderSimCamera.dylib"
-codesign --force --sign - "$OUT/ViewfinderSimCamera.dylib"
+# Sign with the same identity as the app being built (Xcode sets EXPANDED_CODE_SIGN_IDENTITY),
+# ad-hoc when there is none. A real identity also gets a secure timestamp, which notarization needs.
+IDENTITY="${EXPANDED_CODE_SIGN_IDENTITY:-${CODE_SIGN_IDENTITY:--}}"
+if [[ "$IDENTITY" == "-" ]]; then
+  codesign --force --sign - "$OUT/ViewfinderSimCamera.dylib"
+else
+  codesign --force --timestamp --options runtime --sign "$IDENTITY" "$OUT/ViewfinderSimCamera.dylib"
+fi
 echo "$OUT/ViewfinderSimCamera.dylib"

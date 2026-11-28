@@ -4,18 +4,24 @@ options:
   deploymentTarget:
     macOS: "15.0"
   createIntermediateGroups: true
+configFiles:
+  Debug: Config/Signing.xcconfig
+  Release: Config/Signing.xcconfig
 settings:
   base:
     SWIFT_VERSION: "5.0"
     MACOSX_DEPLOYMENT_TARGET: "15.0"
-    # A real identity keeps the camera permission across rebuilds (ad-hoc signatures change every build).
-    CODE_SIGN_IDENTITY: "Apple Development: Andreas Erik Gejl Madsen (35XHE7DW85)"
-    CODE_SIGN_STYLE: Manual
-    DEVELOPMENT_TEAM: ""
-    ENABLE_HARDENED_RUNTIME: NO
+    # Signing lives in Config/Signing.xcconfig (ad-hoc by default, Local.xcconfig overrides).
+    ENABLE_HARDENED_RUNTIME: YES
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
     SWIFT_OBJC_BRIDGING_HEADER: Host/Viewfinder-Bridging-Header.h
     HEADER_SEARCH_PATHS: $(SRCROOT)/Shared
     DEAD_CODE_STRIPPING: YES
+  configs:
+    # Notarization rejects the debugging entitlement Xcode would otherwise add.
+    Release:
+      CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
 targets:
   Viewfinder:
     type: application
@@ -30,8 +36,8 @@ targets:
       path: Host/App/Info.plist
       properties:
         CFBundleDisplayName: Viewfinder
-        CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "1"
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.developer-tools
         LSUIElement: true
         NSCameraUsageDescription: Viewfinder sends your Mac's camera to apps in the iOS Simulator.
@@ -64,6 +70,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: tech.brunchdev.viewfinder.cli
         CREATE_INFOPLIST_SECTION_IN_BINARY: YES
         INFOPLIST_FILE: Host/CLI/Info.plist
+        # The hardened runtime blocks the camera unless the binary is entitled to it.
+        CODE_SIGN_ENTITLEMENTS: Host/CLI/viewfinder.entitlements
     postCompileScripts:
       - name: Build simulator camera library
         script: |

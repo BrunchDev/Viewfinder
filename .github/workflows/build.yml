@@ -1,0 +1,35 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Build the app, the CLI and the simulator camera library
+        run: |
+          xcodebuild -project Viewfinder.xcodeproj -scheme Viewfinder -configuration Release \
+            -derivedDataPath build/DerivedData build
+
+      - name: Check the camera library has both simulator slices
+        run: |
+          lipo -info build/DerivedData/Build/Products/Release/Viewfinder.app/Contents/Resources/ViewfinderSimCamera.dylib
+          lipo build/DerivedData/Build/Products/Release/Viewfinder.app/Contents/Resources/ViewfinderSimCamera.dylib -verify_arch arm64 x86_64

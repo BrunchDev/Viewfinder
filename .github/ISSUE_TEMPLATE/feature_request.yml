@@ -1,0 +1,11 @@
+name: Feature request
+description: An AVFoundation API or a feed source Viewfinder should support
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What you'd like
+      description: The API, behaviour or source, and what your app needs it for.
+    validations:
+      required: true

@@ -1,0 +1,109 @@
+name: Release
+
+# Push a tag like v1.0.0 to build, sign, notarize and publish a release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  TEAM_ID: Z9DAB942FD
+  IDENTITY: "Developer ID Application: Brunch Development IS (Z9DAB942FD)"
+  PRODUCTS: build/DerivedData/Build/Products/Release
+
+jobs:
+  release:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Import the Developer ID certificate
+        env:
+          P12_BASE64: ${{ secrets.DEVELOPER_ID_P12_BASE64 }}
+          P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+        run: |
+          KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          KEYCHAIN_PASSWORD="$(openssl rand -hex 24)"
+          echo "$P12_BASE64" | base64 --decode > "$RUNNER_TEMP/developer-id.p12"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/developer-id.p12" -k "$KEYCHAIN" -P "$P12_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/developer-id.p12"
+          echo "KEYCHAIN=$KEYCHAIN" >> "$GITHUB_ENV"
+
+      - name: Write the App Store Connect API key
+        env:
+          API_KEY_BASE64: ${{ secrets.ASC_API_KEY_P8_BASE64 }}
+        run: |
+          echo "$API_KEY_BASE64" | base64 --decode > "$RUNNER_TEMP/AuthKey.p8"
+          echo "API_KEY_PATH=$RUNNER_TEMP/AuthKey.p8" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          xcodebuild -project Viewfinder.xcodeproj -scheme Viewfinder -configuration Release \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGN_IDENTITY="$IDENTITY" DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Manual \
+            OTHER_CODE_SIGN_FLAGS="--timestamp --keychain $KEYCHAIN" \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+            build
+          codesign --verify --deep --strict --verbose=2 "$PRODUCTS/Viewfinder.app"
+          codesign --verify --strict --verbose=2 "$PRODUCTS/viewfinder" "$PRODUCTS/ViewfinderSimCamera.dylib"
+
+      - name: Notarize the app
+        env:
+          API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+          API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+        run: |
+          ditto -c -k --keepParent "$PRODUCTS/Viewfinder.app" "$RUNNER_TEMP/Viewfinder-notarize.zip"
+          xcrun notarytool submit "$RUNNER_TEMP/Viewfinder-notarize.zip" \
+            --key "$API_KEY_PATH" --key-id "$API_KEY_ID" --issuer "$API_ISSUER_ID" --wait
+          xcrun stapler staple "$PRODUCTS/Viewfinder.app"
+
+      - name: Package and notarize the disk image and the CLI
+        env:
+          API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+          API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+        run: |
+          mkdir -p dist dmg cli
+          cp -R "$PRODUCTS/Viewfinder.app" dmg/
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname Viewfinder -srcfolder dmg -ov -format UDZO dist/Viewfinder.dmg
+          codesign --sign "$IDENTITY" --timestamp --keychain "$KEYCHAIN" dist/Viewfinder.dmg
+
+          cp "$PRODUCTS/viewfinder" "$PRODUCTS/ViewfinderSimCamera.dylib" cli/
+          ditto -c -k cli dist/viewfinder-cli.zip
+
+          for file in dist/Viewfinder.dmg dist/viewfinder-cli.zip; do
+            xcrun notarytool submit "$file" \
+              --key "$API_KEY_PATH" --key-id "$API_KEY_ID" --issuer "$API_ISSUER_ID" --wait
+          done
+          xcrun stapler staple dist/Viewfinder.dmg
+          (cd dist && shasum -a 256 Viewfinder.dmg viewfinder-cli.zip > SHA256SUMS.txt)
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/Viewfinder.dmg dist/viewfinder-cli.zip dist/SHA256SUMS.txt \
+            --title "Viewfinder ${GITHUB_REF_NAME#v}" --generate-notes --verify-tag
+
+      - name: Clean up
+        if: always()
+        run: |
+          security delete-keychain "$KEYCHAIN" || true
+          rm -f "$API_KEY_PATH"

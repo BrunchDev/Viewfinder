@@ -1,0 +1,43 @@
+name: Bug report
+description: Something doesn't work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: input
+    id: viewfinder
+    attributes:
+      label: Viewfinder version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: xcode
+    attributes:
+      label: Xcode and iOS Simulator version
+      placeholder: "Xcode 27.2, iOS 27.0 simulator"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "macOS 27.0"
+    validations:
+      required: true
+  - type: textarea
+    id: camera
+    attributes:
+      label: How the app uses the camera
+      description: Plain AVFoundation, a library (which one), photo, video, barcode scanning…
+  - type: textarea
+    id: log
+    attributes:
+      label: Simulator log
+      description: Relaunch the app with VIEWFINDER_DEBUG=1 and paste the lines that mention Viewfinder.
+      render: text

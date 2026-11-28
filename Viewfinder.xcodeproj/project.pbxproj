@@ -38,6 +38,7 @@
 		3D3D8A733C30E107DB514BF7 /* OutputSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OutputSettings.swift; sourceTree = "<group>"; };
 		3DF19A95CC72D5DD75AA2692 /* FrameSources.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameSources.swift; sourceTree = "<group>"; };
 		5EBE68225559898D2D011689 /* VFFakes.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VFFakes.m; sourceTree = "<group>"; };
+		6AA0ADC98ACA854859A3CFBE /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 		770460D334621E2CB7CC1C61 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		790FA4E0FF670E0A79C04FE4 /* VFStubs.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VFStubs.m; sourceTree = "<group>"; };
 		9E882C938FABD8531B3B0E44 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -46,6 +47,7 @@
 		B3214812ECB3FE48F757D90D /* FeedPublisher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedPublisher.swift; sourceTree = "<group>"; };
 		B8B6474C2BE19A337C3BA803 /* viewfinder-cli */ = {isa = PBXFileReference; includeInIndex = 0; path = "viewfinder-cli"; sourceTree = BUILT_PRODUCTS_DIR; };
 		BB7B95527C00E7859005A3A5 /* FeedPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedPipeline.swift; sourceTree = "<group>"; };
+		C0AC0ABFBBC7D9D4345BB36F /* viewfinder.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = viewfinder.entitlements; sourceTree = "<group>"; };
 		CD00CA801DD8FD3DC28934FD /* VFEngine.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VFEngine.m; sourceTree = "<group>"; };
 		E05424E7E4247A2F0B17B038 /* vf_feed.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = vf_feed.c; sourceTree = "<group>"; };
 		EF32A800857D99794F2DDBB6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -59,6 +61,7 @@
 			children = (
 				9E882C938FABD8531B3B0E44 /* Info.plist */,
 				3CF7153A59C1435FF3854B90 /* main.swift */,
+				C0AC0ABFBBC7D9D4345BB36F /* viewfinder.entitlements */,
 			);
 			path = CLI;
 			sourceTree = "<group>";
@@ -84,6 +87,7 @@
 		4C60915D5C7FB38C9C843DC6 = {
 			isa = PBXGroup;
 			children = (
+				FA9C505E3A7B00B18541FBF9 /* Config */,
 				DDA6F3AD7E06887A64A7BDA4 /* Host */,
 				3AF930DDA2AFEB7390B676A2 /* Shared */,
 				C91FFD3413559F19CB4CF0AC /* SimCamera */,
@@ -125,6 +129,14 @@
 				54CEA01C5B0D95EBC81012BB /* Core */,
 			);
 			path = Host;
+			sourceTree = "<group>";
+		};
+		FA9C505E3A7B00B18541FBF9 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				6AA0ADC98ACA854859A3CFBE /* Signing.xcconfig */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 		FD144FC1F4534C0CF91AEF1A /* App */ = {
@@ -325,6 +337,7 @@
 		};
 		471CB802C2EAF6988BB96AE2 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6AA0ADC98ACA854859A3CFBE /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -356,13 +369,12 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "Apple Development: Andreas Erik Gejl Madsen (35XHE7DW85)";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "";
-				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -375,6 +387,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				HEADER_SEARCH_PATHS = "$(SRCROOT)/Shared";
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -406,6 +419,7 @@
 		};
 		6CA29D41D7CFDB6C7F5E7F11 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6AA0ADC98ACA854859A3CFBE /* Signing.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -437,13 +451,11 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGN_IDENTITY = "Apple Development: Andreas Erik Gejl Madsen (35XHE7DW85)";
-				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = "";
-				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -462,6 +474,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				HEADER_SEARCH_PATHS = "$(SRCROOT)/Shared";
 				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -477,6 +490,7 @@
 		ED7A206B631583E1A92EB8AE /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Host/CLI/viewfinder.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
 				INFOPLIST_FILE = Host/CLI/Info.plist;
@@ -493,6 +507,7 @@
 		FB37832116023D2658CC3263 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Host/CLI/viewfinder.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
 				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
 				INFOPLIST_FILE = Host/CLI/Info.plist;

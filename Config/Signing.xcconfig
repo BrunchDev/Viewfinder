@@ -1,0 +1,16 @@
+// Code signing for Viewfinder.
+//
+// Out of the box everything is signed ad-hoc, so anyone can build without an
+// Apple developer account. macOS then asks for camera access again after each
+// rebuild, because an ad-hoc signature changes every time. To keep the
+// permission, copy Local.sample.xcconfig to Local.xcconfig (git ignores it) and
+// put your own signing identity there.
+//
+// Releases are signed with Brunch Development's Developer ID by
+// .github/workflows/release.yml, which passes its own settings to xcodebuild.
+
+CODE_SIGN_IDENTITY = -
+CODE_SIGN_STYLE = Manual
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"
