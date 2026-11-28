@@ -34,6 +34,12 @@ IDENTITY="${EXPANDED_CODE_SIGN_IDENTITY:-${CODE_SIGN_IDENTITY:--}}"
 if [[ "$IDENTITY" == "-" ]]; then
   codesign --force --sign - "$OUT/ViewfinderSimCamera.dylib"
 else
-  codesign --force --timestamp --options runtime --sign "$IDENTITY" "$OUT/ViewfinderSimCamera.dylib"
+  # Apple's timestamp server sometimes drops a request, so try a few times.
+  for attempt in 1 2 3 4 5; do
+    codesign --force --timestamp --options runtime --sign "$IDENTITY" "$OUT/ViewfinderSimCamera.dylib" && break
+    if (( attempt == 5 )); then exit 1; fi
+    echo "Signing failed (attempt $attempt), retrying in $(( attempt * 5 ))s..." >&2
+    sleep $(( attempt * 5 ))
+  done
 fi
 echo "$OUT/ViewfinderSimCamera.dylib"
