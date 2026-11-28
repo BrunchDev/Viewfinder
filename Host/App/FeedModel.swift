@@ -32,7 +32,7 @@ enum SourceKind: String, CaseIterable, Identifiable {
 
 struct SimulatorStatus: Identifiable, Hashable {
     let device: SimulatorDevice
-    let installed: Bool
+    var installed: Bool
     var id: String { device.id }
 }
 
@@ -110,6 +110,14 @@ final class FeedModel {
         pipeline?.start()
         startStatusUpdates()
         startSimulatorWatch()
+        updateInstalledLibrary()
+    }
+
+    /// Simulators load the library from Application Support, which is only written on
+    /// Install. Without this, an updated app would keep handing out the old library.
+    private func updateInstalledLibrary() {
+        guard FileManager.default.fileExists(atPath: SimulatorInstaller.installedLibraryURL.path) else { return }
+        Task.detached { _ = try? SimulatorInstaller.refreshInstalledLibrary() }
     }
 
     // MARK: Sources
@@ -228,22 +236,48 @@ final class FeedModel {
             }
             return (statuses, error)
         }.value
-        simulators = result.statuses
+        // Keep a tick the user changed while this refresh was running.
+        let current = Dictionary(uniqueKeysWithValues: simulators.map { ($0.id, $0.installed) })
+        simulators = result.statuses.map { status in
+            var status = status
+            if let now = current[status.id], let before = known[status.id], now != before { status.installed = now }
+            return status
+        }
         installError = result.error
     }
 
+    // Install and Remove flip the tick at once, then do the work and check only that
+    // simulator. Each command inside a simulator takes about half a second, so
+    // re-checking every booted simulator made a click feel stuck for seconds.
     func install(_ device: SimulatorDevice) {
+        setInstalled(true, for: device.id)
         Task {
-            await Task.detached { try? SimulatorInstaller.install(in: device.id) }.value
-            await refreshSimulators(force: true)
+            let result: (installed: Bool, error: String?) = await Task.detached {
+                do {
+                    try SimulatorInstaller.install(in: device.id)
+                    return (true, nil)
+                } catch {
+                    return (SimulatorInstaller.isInstalled(in: device.id), error.localizedDescription)
+                }
+            }.value
+            setInstalled(result.installed, for: device.id)
+            installError = result.error
         }
     }
 
     func uninstall(_ device: SimulatorDevice) {
         autoInstall = false
+        setInstalled(false, for: device.id)
         Task {
-            await Task.detached { SimulatorInstaller.uninstall(from: device.id) }.value
-            await refreshSimulators(force: true)
+            let installed = await Task.detached {
+                SimulatorInstaller.uninstall(from: device.id)
+                return SimulatorInstaller.isInstalled(in: device.id)
+            }.value
+            setInstalled(installed, for: device.id)
         }
+    }
+
+    private func setInstalled(_ installed: Bool, for id: String) {
+        if let index = simulators.firstIndex(where: { $0.id == id }) { simulators[index].installed = installed }
     }
 }
