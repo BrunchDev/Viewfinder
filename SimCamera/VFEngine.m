@@ -323,8 +323,13 @@ static NSString *gravityFor(AVLayerVideoGravity gravity) {
     double scale = MIN(1.0, 1440.0 / MAX(size.width, size.height));
     spec.sensorSize = (CMVideoDimensions){(int32_t)(size.width * scale), (int32_t)(size.height * scale)};
 
-    CVPixelBufferRef buffer = VFCreatePixelBuffer(VFRenderImage(frame, spec), kCVPixelFormatType_32BGRA);
-    if (!buffer) return;
+    // A CGImage, not a CVPixelBuffer: the simulator's renderer draws nothing for
+    // pixel-buffer layer contents (they work on a device, but the layer stays empty here).
+    CIImage *image = VFRenderImage(frame, spec);
+    CGColorSpaceRef sRGB = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
+    CGImageRef picture = [VFSharedCIContext() createCGImage:image fromRect:image.extent format:kCIFormatBGRA8 colorSpace:sRGB];
+    CGColorSpaceRelease(sRGB);
+    if (!picture) return;
     dispatch_async(dispatch_get_main_queue(), ^{
         CALayer *content = objc_getAssociatedObject(layer, kContentLayerKey);
         if (!content) {
@@ -337,9 +342,9 @@ static NSString *gravityFor(AVLayerVideoGravity gravity) {
         [CATransaction setDisableActions:YES];
         content.frame = layer.bounds;
         content.contentsGravity = gravityFor(layer.videoGravity);
-        content.contents = (__bridge id)buffer;
+        content.contents = (__bridge id)picture;
         [CATransaction commit];
-        CVPixelBufferRelease(buffer);
+        CGImageRelease(picture);
     });
 }
 
