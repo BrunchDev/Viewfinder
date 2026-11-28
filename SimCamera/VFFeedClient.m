@@ -27,6 +27,8 @@ static const uint64_t kMillisecond = 1000000ull;
     CVPixelBufferRef _latest;
     void (^_handler)(CVPixelBufferRef);
     NSString *_clientName;
+    const char *_simulatorUDID;
+    BOOL _removed;
 }
 
 + (instancetype)shared {
@@ -41,6 +43,8 @@ static const uint64_t kMillisecond = 1000000ull;
         _queue = dispatch_queue_create("com.viewfinder.feed", dispatch_queue_attr_make_with_qos_class(DISPATCH_QUEUE_SERIAL, QOS_CLASS_USER_INTERACTIVE, 0));
         NSString *bundle = NSBundle.mainBundle.bundleIdentifier ?: NSProcessInfo.processInfo.processName;
         _clientName = bundle;
+        // Set by the simulator for every process it runs.
+        _simulatorUDID = getenv("SIMULATOR_UDID");
     }
     return self;
 }
@@ -86,21 +90,32 @@ static const uint64_t kMillisecond = 1000000ull;
         }
         if (vf_feed_publisher_alive(_feed, 1500 * kMillisecond)) {
             _deadSince = 0;
-            [self readFrame];
-            return;
-        }
-        if (_deadSince == 0) _deadSince = now;
-        if (now - _deadSince > 3000 * kMillisecond) {
-            // The Mac app may come back with a new segment: reopen then.
-            vf_feed_close(_feed);
-            _feed = NULL;
-            _deadSince = 0;
+            BOOL removed = vf_feed_is_removed(_feed, _simulatorUDID);
+            if (removed != _removed) {
+                _removed = removed;
+                if (removed) VFLog(@"Viewfinder was turned off for this simulator; showing the removed card.");
+                else VFLog(@"Viewfinder was turned back on for this simulator.");
+            }
+            if (!removed) {
+                [self readFrame];
+                return;
+            }
+            // Removed: fall through to the card below.
+        } else {
+            _removed = NO; // with no publisher, "no feed" is the truer card
+            if (_deadSince == 0) _deadSince = now;
+            if (now - _deadSince > 3000 * kMillisecond) {
+                // The Mac app may come back with a new segment: reopen then.
+                vf_feed_close(_feed);
+                _feed = NULL;
+                _deadSince = 0;
+            }
         }
     }
 
     if (now - _lastFallback >= 66 * kMillisecond) {
         _lastFallback = now;
-        CVPixelBufferRef card = [self createNoFeedCard];
+        CVPixelBufferRef card = _removed && _feed ? [self createRemovedCard] : [self createNoFeedCard];
         if (card) {
             [self deliver:card];
             CVPixelBufferRelease(card);
@@ -170,6 +185,14 @@ static void drawText(CGContextRef context, NSString *text, CGFloat size, CGFloat
 }
 
 - (CVPixelBufferRef)createNoFeedCard CF_RETURNS_RETAINED {
+    return [self createCardWithTitle:@"No feed from your Mac" hint:@"Open the Viewfinder app, or run" command:@"viewfinder pattern"];
+}
+
+- (CVPixelBufferRef)createRemovedCard CF_RETURNS_RETAINED {
+    return [self createCardWithTitle:@"Camera removed" hint:@"Relaunch this app, or tick this" command:@"simulator in Viewfinder again"];
+}
+
+- (CVPixelBufferRef)createCardWithTitle:(NSString *)title hint:(NSString *)hint command:(NSString *)command CF_RETURNS_RETAINED {
     const size_t width = 1080, height = 1440;
     CVPixelBufferRef buffer = [self createBufferWidth:width height:height];
     if (!buffer) return NULL;
@@ -203,9 +226,9 @@ static void drawText(CGContextRef context, NSString *text, CGFloat size, CGFloat
 
     CGFloat midX = width / 2.0;
     drawText(context, @"Viewfinder", 96, UIFontWeightBold, 1, midX, height / 2 + 90);
-    drawText(context, @"No feed from your Mac", 46, UIFontWeightMedium, 0.85, midX, height / 2 + 10);
-    drawText(context, @"Open the Viewfinder app, or run", 34, UIFontWeightRegular, 0.6, midX, height / 2 - 80);
-    drawText(context, @"viewfinder pattern", 34, UIFontWeightSemibold, 0.8, midX, height / 2 - 130);
+    drawText(context, title, 46, UIFontWeightMedium, 0.85, midX, height / 2 + 10);
+    drawText(context, hint, 34, UIFontWeightRegular, 0.6, midX, height / 2 - 80);
+    drawText(context, command, 34, UIFontWeightSemibold, 0.8, midX, height / 2 - 130);
 
     CGContextRelease(context);
     CVPixelBufferUnlockBaseAddress(buffer, 0);

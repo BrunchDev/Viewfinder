@@ -30,6 +30,8 @@ extern "C" {
 #define VF_FEED_SLOTS 3u
 /// Largest frame a slot holds: 12 MP, the size of an iPhone photo.
 #define VF_FEED_MAX_PIXELS (4032u * 3024u)
+/// Simulators the publisher can list as turned off (see vf_feed_set_removed).
+#define VF_FEED_MAX_REMOVED 64u
 
 typedef struct vf_feed vf_feed;
 
@@ -63,6 +65,10 @@ void vf_feed_heartbeat(vf_feed *feed);
 /// Returns the slot to fill, or NULL if the frame is too large.
 uint8_t *vf_feed_begin_frame(vf_feed *feed, uint32_t width, uint32_t height, uint32_t *out_bytes_per_row, uint32_t *out_slot);
 void vf_feed_commit_frame(vf_feed *feed, uint32_t slot);
+/// Lists the simulators (by UDID) where Viewfinder is turned off. Apps there
+/// loaded the library before it was turned off and cannot unload it, so they
+/// show a "camera removed" card instead of frames. Claiming the feed clears it.
+void vf_feed_set_removed(vf_feed *feed, const char *const *udids, size_t count);
 /// The client that pinged most recently within `max_age_ns`, if any.
 bool vf_feed_client(const vf_feed *feed, uint64_t max_age_ns, int32_t *out_pid, char *out_name, size_t name_len);
 
@@ -76,6 +82,8 @@ bool vf_feed_peek(const vf_feed *feed, vf_frame_info *out);
 /// meanwhile; peek again and retry.
 bool vf_feed_copy(const vf_feed *feed, const vf_frame_info *info, uint8_t *dst, size_t dst_bytes_per_row);
 void vf_feed_client_ping(vf_feed *feed, int32_t pid, const char *name);
+/// True if the publisher lists `udid` as turned off.
+bool vf_feed_is_removed(const vf_feed *feed, const char *udid);
 
 #ifdef __cplusplus
 }

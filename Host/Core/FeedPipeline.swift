@@ -68,6 +68,8 @@ final class FeedPipeline {
     var connectedClient: String? { publisher.connectedClient }
     var isOwner: Bool { publisher.isOwner }
 
+    func setRemovedSimulators(_ udids: [String]) { publisher.setRemovedSimulators(udids) }
+
     func reclaim() {
         publisher.reclaim()
         start()

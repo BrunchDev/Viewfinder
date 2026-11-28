@@ -53,8 +53,10 @@ unzip viewfinder-cli.zip -d ~/.local/bin
    app that simulator launches from then on. Relaunch apps that were already running.
 3. Run your app and open its camera.
 
-That's all. Untick the simulator, or shut it down, to remove the camera again. Viewfinder only touches the
-simulators you tick, so other work in other simulators is left alone.
+That's all. Untick the simulator, or shut it down, to remove the camera again. Apps launched after that see
+no camera; apps that were already running keep their camera but show a "Camera removed" card until you
+relaunch them or tick the simulator again. Viewfinder only touches the simulators you tick, so other work in
+other simulators is left alone.
 
 > [!NOTE]
 > Viewfinder works when your app checks for a camera at run time, for example

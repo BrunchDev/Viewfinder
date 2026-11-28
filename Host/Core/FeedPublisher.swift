@@ -37,6 +37,14 @@ final class FeedPublisher {
 
     func heartbeat() { vf_feed_heartbeat(feed) }
 
+    /// Simulators where Viewfinder is turned off; apps already running there show a "camera removed" card.
+    func setRemovedSimulators(_ udids: [String]) {
+        let copies = udids.map { strdup($0) }
+        defer { copies.forEach { free($0) } }
+        let pointers = copies.map { UnsafePointer<CChar>($0) }
+        pointers.withUnsafeBufferPointer { vf_feed_set_removed(feed, $0.baseAddress, $0.count) }
+    }
+
     /// Copies an upright BGRA frame into the next slot.
     @discardableResult
     func publish(_ buffer: CVPixelBuffer) -> Bool {

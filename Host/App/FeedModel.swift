@@ -57,7 +57,7 @@ final class FeedModel {
     var startupError: String?
 
     // MARK: Simulator list
-    var simulators: [SimulatorStatus] = []
+    var simulators: [SimulatorStatus] = [] { didSet { publishRemovedSimulators() } }
     /// Off by default: other people's (or other agents') simulators run on the same Mac.
     var autoInstall: Bool { didSet { UserDefaults.standard.set(autoInstall, forKey: "autoInstall") } }
     var installError: String?
@@ -184,6 +184,7 @@ final class FeedModel {
     func takeOverFeed() {
         lostOwnership = false
         pipeline?.reclaim()
+        publishRemovedSimulators() // claiming cleared the list
     }
 
     // MARK: Status
@@ -275,6 +276,12 @@ final class FeedModel {
             }.value
             setInstalled(installed, for: device.id)
         }
+    }
+
+    /// Booted simulators without the camera. Apps there that loaded it earlier
+    /// can't unload it, so the feed tells them to show "camera removed" instead.
+    private func publishRemovedSimulators() {
+        pipeline?.setRemovedSimulators(simulators.filter { !$0.installed }.map(\.id))
     }
 
     private func setInstalled(_ installed: Bool, for id: String) {

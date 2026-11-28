@@ -47,6 +47,11 @@ typedef struct {
     char source_name[256];
     char client_name[256];
     vf_slot slots[VF_FEED_SLOTS];
+    /* Added after 1.0.2, inside the header's spare room, so the layout version
+       stays 1: older libraries ignore it and older apps leave it zeroed. */
+    _Atomic uint32_t removed_seq; /* odd while being written */
+    uint32_t removed_count;
+    char removed[VF_FEED_MAX_REMOVED][40];
 } vf_header;
 
 _Static_assert(sizeof(vf_header) <= VF_HEADER_BYTES, "header too large");
@@ -117,7 +122,35 @@ void vf_feed_close(vf_feed *feed) {
 
 void vf_feed_claim(vf_feed *feed, int32_t pid) {
     atomic_store_explicit(&header(feed)->publisher_pid, pid, memory_order_release);
+    vf_feed_set_removed(feed, NULL, 0); // a new publisher states its own list
     vf_feed_heartbeat(feed);
+}
+
+void vf_feed_set_removed(vf_feed *feed, const char *const *udids, size_t count) {
+    vf_header *h = header(feed);
+    if (count > VF_FEED_MAX_REMOVED) count = VF_FEED_MAX_REMOVED;
+    uint32_t seq = atomic_load_explicit(&h->removed_seq, memory_order_relaxed) & ~1u;
+    atomic_store_explicit(&h->removed_seq, seq + 1, memory_order_relaxed);
+    atomic_thread_fence(memory_order_release);
+    for (size_t i = 0; i < count; i++) strlcpy(h->removed[i], udids[i] ? udids[i] : "", sizeof(h->removed[i]));
+    h->removed_count = (uint32_t)count;
+    atomic_store_explicit(&h->removed_seq, seq + 2, memory_order_release);
+}
+
+bool vf_feed_is_removed(const vf_feed *feed, const char *udid) {
+    if (!udid || !*udid) return false;
+    const vf_header *h = header(feed);
+    for (int attempt = 0; attempt < 8; attempt++) {
+        uint32_t before = atomic_load_explicit((_Atomic uint32_t *)&h->removed_seq, memory_order_acquire);
+        if (before & 1u) continue;
+        uint32_t count = h->removed_count;
+        if (count > VF_FEED_MAX_REMOVED) count = VF_FEED_MAX_REMOVED;
+        bool found = false;
+        for (uint32_t i = 0; i < count && !found; i++) found = strncmp(h->removed[i], udid, sizeof(h->removed[i])) == 0;
+        atomic_thread_fence(memory_order_acquire);
+        if (atomic_load_explicit((_Atomic uint32_t *)&h->removed_seq, memory_order_relaxed) == before) return found;
+    }
+    return false;
 }
 
 bool vf_feed_is_owner(const vf_feed *feed, int32_t pid) {
